@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Study Hub</title>
+  <title>NicheHub</title>
   <link rel="stylesheet" href="index.css">
-  <!-- Exact Ultraviolet & Bare-Mux paths served by src/index.js -->
-  <script src="baremux/index.js" defer></script>
-  <script src="epoxy/index.js" defer></script>
+  <!-- Static CDN Proxy Libraries -->
+  <script src="https://jsdelivr.net" defer></script>
+  <script src="https://jsdelivr.net" defer></script>
   <script src="uv/uv.bundle.js" defer></script>
   <script src="uv/uv.config.js" defer></script>
-  <script src="register-sw.js" defer></script>
   <script src="search.js" defer></script>
   <!-- Supabase Real-Time SDK -->
   <script src="https://jsdelivr.net"></script>
@@ -17,7 +16,7 @@
 <body>
   <div class="app-container">
     <nav class="sidebar">
-      <div class="logo">⚡ Study Hub</div>
+      <div class="logo">⚡ NicheHub</div>
       <button class="nav-btn active" onclick="switchTab(event, 'games')">🎮 Games</button>
       <button class="nav-btn" onclick="switchTab(event, 'proxy')">🌐 Web Proxy</button>
       <button class="nav-btn" onclick="switchTab(event, 'ai')">✨ Gemini AI</button>
