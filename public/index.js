@@ -1,7 +1,7 @@
 // --- 1. CONFIGURATION (PASTE YOUR KEYS HERE) ---
-const GEMINI_WORKER_URL = "https://YOUR_WORKER_URL.workers.dev";
-const SUPABASE_URL = "https://YOUR_SUPABASE_URL.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const GEMINI_WORKER_URL = "https://nichehub.alatkaraneesh.workers.dev";
+const SUPABASE_URL = "https://jaaddwxocvztddrvymdj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable__vegNpNRncUu9LiR1dSd5w_3NGA6cyv";
 
 // --- 2. TAB NAVIGATION & CLOAKING ---
 function switchTab(e, tabName) {
