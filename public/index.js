@@ -1,4 +1,4 @@
-// --- 1. CONFIGURATION (PASTE YOUR KEYS HERE) ---
+// --- 1. LIVE BACKEND CONFIGURATION ---
 const GEMINI_WORKER_URL = "https://nichehub.alatkaraneesh.workers.dev";
 const SUPABASE_URL = "https://jaaddwxocvztddrvymdj.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__vegNpNRncUu9LiR1dSd5w_3NGA6cyv";
@@ -66,26 +66,31 @@ function toggleFullscreen() {
   document.getElementById("game-iframe").requestFullscreen();
 }
 
-// --- 4. ULTRAVIOLET + BARE-MUX / EPOXY PROXY ---
-const connection = new BareMux.BareMuxConnection("/baremux/worker.js");
+// --- 4. STATIC ULTRAVIOLET + BARE-MUX PROXY ---
+const connection = new BareMux.BareMuxConnection(
+  "https://jsdelivr.net"
+);
 
 document.getElementById("uv-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  try {
-    await registerSW();
-  } catch (err) {
-    console.error("Service Worker failed:", err);
-    return;
+
+  if ("serviceWorker" in navigator) {
+    await navigator.serviceWorker.register("/sw.js", { scope: __uv$config.prefix });
   }
 
-  const wispUrl = (location.protocol === "https:" ? "wss" : "ws") + "://" + location.host + "/wisp/";
-  if ((await connection.getTransport()) !== "/epoxy/index.mjs") {
-    await connection.setTransport("/epoxy/index.mjs", [{ wisp: wispUrl }]);
+  const wispUrl = "wss://wisp.mercurywork.shop/";
+  const epoxyUrl = "https://jsdelivr.net";
+  if ((await connection.getTransport()) !== epoxyUrl) {
+    await connection.setTransport(epoxyUrl, [{ wisp: wispUrl }]);
   }
 
   const input = document.getElementById("uv-address").value.trim();
   const searchEngine = document.getElementById("uv-search-engine").value;
-  const url = search(input, searchEngine);
+  const url = typeof search === "function"
+    ? search(input, searchEngine)
+    : (input.includes(".") && !input.includes(" ")
+        ? (input.startsWith("http") ? input : "https://" + input)
+        : "https://google.com" + encodeURIComponent(input));
 
   const frame = document.getElementById("uv-frame");
   frame.classList.remove("hidden");
