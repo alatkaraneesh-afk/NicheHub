@@ -1,6 +1,6 @@
-// --- 1. LIVE BACKEND CONFIGURATION ---
-const GEMINI_WORKER_URL = "https://nichehub.alatkaraneesh.workers.dev";
-const SUPABASE_URL = "https://jaaddwxocvztddrvymdj.supabase.co";
+// --- 1. SAME-ORIGIN BACKEND CONFIGURATION ---
+const GEMINI_WORKER_URL = "/api/ai";
+const SUPABASE_URL = window.location.origin + "/api/chat";
 const SUPABASE_ANON_KEY = "sb_publishable__vegNpNRncUu9LiR1dSd5w_3NGA6cyv";
 
 // --- 2. TAB NAVIGATION & CLOAKING ---
@@ -66,10 +66,8 @@ function toggleFullscreen() {
   document.getElementById("game-iframe").requestFullscreen();
 }
 
-// --- 4. STATIC ULTRAVIOLET + BARE-MUX PROXY ---
-const connection = new BareMux.BareMuxConnection(
-  "https://jsdelivr.net"
-);
+// --- 4. STATIC ULTRAVIOLET + BARE-MUX PROXY (LOCAL LIBS) ---
+const connection = new BareMux.BareMuxConnection("/libs/bare-mux-worker.js");
 
 document.getElementById("uv-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -79,7 +77,7 @@ document.getElementById("uv-form").addEventListener("submit", async (e) => {
   }
 
   const wispUrl = "wss://wisp.mercurywork.shop/";
-  const epoxyUrl = "https://jsdelivr.net";
+  const epoxyUrl = "/libs/epoxy.mjs";
   if ((await connection.getTransport()) !== epoxyUrl) {
     await connection.setTransport(epoxyUrl, [{ wisp: wispUrl }]);
   }
@@ -97,7 +95,7 @@ document.getElementById("uv-form").addEventListener("submit", async (e) => {
   frame.src = __uv$config.prefix + __uv$config.encodeUrl(url);
 });
 
-// --- 5. GEMINI AI CHAT ---
+// --- 5. GEMINI AI CHAT (SAME-ORIGIN /api/ai) ---
 let aiHistory = [];
 document.getElementById("ai-form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -135,7 +133,7 @@ function clearAI() {
   document.getElementById("ai-messages").innerHTML = "";
 }
 
-// --- 6. DISCORD-STYLE REALTIME CHAT (SUPABASE) ---
+// --- 6. DISCORD-STYLE REALTIME CHAT (SAME-ORIGIN /api/chat) ---
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentChannel = "general";
 
